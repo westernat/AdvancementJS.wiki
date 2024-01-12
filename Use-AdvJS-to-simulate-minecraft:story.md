@@ -227,7 +227,7 @@ ServerEvents.advancement(event => {
     follow_ender_eye
         .addChild("enter_the_end", builder => {
             builder
-                .display(builder =>{
+                .display(builder => {
                     builder.setIcon("end_stone")
                     builder.setTitle(Text.translate("advancements.story.enter_the_end.title"))
                     builder.setDescription(Text.translate("advancements.story.enter_the_end.description"))
