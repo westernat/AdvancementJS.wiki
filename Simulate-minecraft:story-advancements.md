@@ -1,6 +1,6 @@
 ```js
 ServerEvents.advancement(event => {
-    const {BOUNDS, PREDICATE, TRIGGER} = event;
+    const {PREDICATE, TRIGGER} = event;
 
     const root = event
         .create("advjs:story")
@@ -150,12 +150,12 @@ ServerEvents.advancement(event => {
                 })
                 .criteria(builder =>
                     builder.add("deflected_projectile", TRIGGER.entityHurtPlayer(builder =>
-                        builder.setDamage(PREDICATE.damage(builder => {
-                            builder.type(PREDICATE.damageSource(builder =>
+                        builder.setDamage(builder => {
+                            builder.type(builder =>
                                 builder.tag("is_projectile", true)
-                            ))
+                            )
                             builder.blocked(true)
-                        }))
+                        })
                     ))
                 )
         });
