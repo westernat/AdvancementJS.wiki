@@ -103,7 +103,7 @@ ServerEvents.advancement(event => {
                     displayBuilder.setDescription(Text.translate("advancements.story.obtain_armor.description"))
                 })
                 .criteria(criteriaBuilder => {
-                    builder.setStrategy(RequirementsStrategy.OR)
+                    criteriaBuilder.setStrategy(RequirementsStrategy.OR)
                     criteriaBuilder.add("iron_helmet", TRIGGER.inventoryChange(triggerBuilder =>
                         triggerBuilder.setItems("iron_helmet")))
                     criteriaBuilder.add("iron_chestplate", TRIGGER.inventoryChange(triggerBuilder =>
@@ -168,7 +168,7 @@ ServerEvents.advancement(event => {
                     displayBuilder.setDescription(Text.translate("advancements.story.shiny_gear.description"))
                 })
                 .criteria(criteriaBuilder => {
-                    builder.setStrategy(RequirementsStrategy.OR)
+                    criteriaBuilder.setStrategy(RequirementsStrategy.OR)
                     criteriaBuilder.add("diamond_helmet", TRIGGER.inventoryChange(triggerBuilder =>
                         triggerBuilder.setItems("diamond_helmet")))
                     criteriaBuilder.add("diamond_chestplate", TRIGGER.inventoryChange(triggerBuilder =>
