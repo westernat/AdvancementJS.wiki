@@ -8,9 +8,9 @@ ServerEvents.advancement(event => {
             displayBuilder.setIcon("grass_block")
             displayBuilder.setTitle(Text.translate("advancements.story.root.title"))
             displayBuilder.setDescription(Text.translate("advancements.story.root.description"))
-            builder.setBackground("textures/gui/advancements/backgrounds/stone.png")
-            builder.setShowToast(false)
-            builder.setAnnounceToChat(false)
+            displayBuilder.setBackground("textures/gui/advancements/backgrounds/stone.png")
+            displayBuilder.setShowToast(false)
+            displayBuilder.setAnnounceToChat(false)
         })
         .criteria(criteriaBuilder =>
             criteriaBuilder.add("crafting_table", TRIGGER.inventoryChange(triggerBuilder =>
@@ -200,7 +200,7 @@ ServerEvents.advancement(event => {
                     displayBuilder.setIcon("golden_apple")
                     displayBuilder.setTitle(Text.translate("advancements.story.cure_zombie_villager.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.cure_zombie_villager.description"))
-                    builder.setFrameType(FrameType.GOAL)
+                    displayBuilder.setFrameType(FrameType.GOAL)
                 })
                 .criteria(criteriaBuilder =>
                     criteriaBuilder.add("cured_zombie", TRIGGER.curedZombieVillager(triggerBuilder => {})))
