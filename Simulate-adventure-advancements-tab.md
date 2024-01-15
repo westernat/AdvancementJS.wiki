@@ -671,23 +671,27 @@ ServerEvents.advancement(event => {
                 })
                 .criteria(criteriaBuilder => {
                     criteriaBuilder.setStrategy(RequirementsStrategy.OR)
-                    const horizontal = [Direction.EAST, Direction.SOUTH, Direction.WEST, Direction.NORTH];
+                    const horizontal = [
+                        {vec: [1, 0], id: "east"},
+                        {vec: [0, -1], id: "south"},
+                        {vec: [-1, 0], id: "west"},
+                        {vec: [0, 1], id: "north"}
+                    ];
                     criteriaBuilder.add("chiseled_bookshelf", TRIGGER.placedBlock(triggerBuilder => {
                         let checks = [];
                         horizontal.forEach(facing => {
-                            let vec = facing.getOpposite().getNormal();
                             let check = PREDICATE
                                 .locationCheck()
                                 .location(locationPredicateBuilder => {
                                     let state = PREDICATE.stateProperties(predicateBuilder => {
-                                        predicateBuilder.match("facing", facing.getName())
+                                        predicateBuilder.match("facing", facing.id)
                                     });
                                     locationPredicateBuilder.setBlock(blockPredicateBuilder => {
                                         blockPredicateBuilder.ofBlocks("comparator")
                                         blockPredicateBuilder.setProperties(state)
                                     })
                                 })
-                                .offset([vec.x, vec.y, vec.z]);
+                                .offset([-facing.vec[0], 0, -facing.vec[1]]);
                             checks.push(check)
                         })
                         triggerBuilder.addCheck(PREDICATE.blockStatePropertyCheck("chiseled_bookshelf"))
@@ -696,11 +700,10 @@ ServerEvents.advancement(event => {
                     criteriaBuilder.add("chiseled_bookshelf", TRIGGER.placedBlock(triggerBuilder => {
                         let checks = [];
                         horizontal.forEach(facing => {
-                            let vec = facing.getNormal();
                             let state = PREDICATE
                                 .blockStatePropertyCheck("comparator")
                                 .stateProperties(statePropertiesPredicateBuilder => {
-                                    statePropertiesPredicateBuilder.match("facing", facing.getName())
+                                    statePropertiesPredicateBuilder.match("facing", facing.id)
                                 });
                             let location = PREDICATE
                                 .locationCheck()
@@ -709,7 +712,7 @@ ServerEvents.advancement(event => {
                                         blockPredicateBuilder.ofBlocks("chiseled_bookshelf")
                                     })
                                 })
-                                .offset([vec.x, vec.y, vec.z]);
+                                .offset([facing.vec[0], 0, facing.vec[1]]);
                             checks.push(PREDICATE.allOf(state, location))
                         })
                         triggerBuilder.addCheck(PREDICATE.anyOf(checks))
