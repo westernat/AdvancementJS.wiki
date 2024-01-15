@@ -2,7 +2,7 @@
 ServerEvents.advancement(event => {
     const {PREDICATE, TRIGGER} = event;
 
-    const root = event
+    const story = event
         .create("advjs:story")
         .display(displayBuilder => {
             displayBuilder.setIcon("grass_block")
@@ -12,11 +12,11 @@ ServerEvents.advancement(event => {
             displayBuilder.setShowToast(false)
             displayBuilder.setAnnounceToChat(false)
         })
-        .criteria(criteriaBuilder =>
-            criteriaBuilder.add("crafting_table", TRIGGER.inventoryChange(triggerBuilder =>
-                triggerBuilder.setItems("crafting_table"))));
+        .criteria(criteriaBuilder => {
+            criteriaBuilder.add("crafting_table", TRIGGER.hasItems("crafting_table"))
+        });
 
-    const mine_stone = root
+    const mine_stone = story
         .addChild("mine_stone", advBuilder => {
             advBuilder
                 .display(displayBuilder => {
@@ -24,9 +24,9 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.mine_stone.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.mine_stone.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("get_stone", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("#minecraft:stone_tool_materials"))))
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("get_stone", TRIGGER.hasItems("#minecraft:stone_tool_materials"))
+                })
         });
 
     const upgrade_tools = mine_stone
@@ -37,9 +37,9 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.upgrade_tools.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.upgrade_tools.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("stone_pickaxe", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("stone_pickaxe"))))
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("stone_pickaxe", TRIGGER.hasItems("stone_pickaxe"))
+                })
         });
 
     const smelt_iron = upgrade_tools
@@ -50,9 +50,9 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.smelt_iron.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.smelt_iron.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("iron", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("iron_ingot"))))
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("iron", TRIGGER.hasItems("iron_ingot"))
+                })
         });
 
     const iron_tools = smelt_iron
@@ -63,9 +63,9 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.iron_tools.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.iron_tools.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("iron_pickaxe", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("iron_pickaxe"))))
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("iron_pickaxe", TRIGGER.hasItems("iron_pickaxe"))
+                })
         });
 
     const mine_diamond = iron_tools
@@ -76,9 +76,9 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.mine_diamond.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.mine_diamond.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("diamond", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("diamond"))))
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("diamond", TRIGGER.hasItems("diamond"))
+                })
         });
 
     const lava_bucket = smelt_iron
@@ -89,9 +89,9 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.lava_bucket.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.lava_bucket.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("lava_bucket", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("lava_bucket"))))
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("lava_bucket", TRIGGER.hasItems("lava_bucket"))
+                })
         });
 
     const obtain_armor = smelt_iron
@@ -104,14 +104,10 @@ ServerEvents.advancement(event => {
                 })
                 .criteria(criteriaBuilder => {
                     criteriaBuilder.setStrategy(RequirementsStrategy.OR)
-                    criteriaBuilder.add("iron_helmet", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("iron_helmet")))
-                    criteriaBuilder.add("iron_chestplate", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("iron_chestplate")))
-                    criteriaBuilder.add("iron_leggings", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("iron_leggings")))
-                    criteriaBuilder.add("iron_boots", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("iron_boots")))
+                    criteriaBuilder.add("iron_helmet", TRIGGER.hasItems("iron_helmet"))
+                    criteriaBuilder.add("iron_chestplate", TRIGGER.hasItems("iron_chestplate"))
+                    criteriaBuilder.add("iron_leggings", TRIGGER.hasItems("iron_leggings"))
+                    criteriaBuilder.add("iron_boots", TRIGGER.hasItems("iron_boots"))
                 })
         });
 
@@ -123,8 +119,9 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.enchant_item.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.enchant_item.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("enchanted_item", TRIGGER.enchantedItem(triggerBuilder => {})))
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("enchanted_item", TRIGGER.enchantedItem(triggerBuilder => {}))
+                })
         });
 
     const form_obsidian = lava_bucket
@@ -135,9 +132,9 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.form_obsidian.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.form_obsidian.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("obsidian", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("obsidian"))))
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("obsidian", TRIGGER.hasItems("obsidian"))
+                })
         })
 
     const deflect_arrow = obtain_armor
@@ -148,15 +145,16 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.deflect_arrow.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.deflect_arrow.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("deflected_projectile", TRIGGER.entityHurtPlayer(triggerBuilder =>
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("deflected_projectile", TRIGGER.entityHurtPlayer(triggerBuilder => {
                         triggerBuilder.setDamage(damagePredicateBuilder => {
-                            damagePredicateBuilder.type(damageSourcePredicateBuilder =>
-                                damageSourcePredicateBuilder.tag("is_projectile", true))
+                            damagePredicateBuilder.type(damageSourcePredicateBuilder => {
+                                damageSourcePredicateBuilder.tag("is_projectile")
+                            })
                             damagePredicateBuilder.blocked(true)
                         })
-                    ))
-                )
+                    }))
+                })
         });
 
     const shiny_gear = mine_diamond
@@ -169,14 +167,10 @@ ServerEvents.advancement(event => {
                 })
                 .criteria(criteriaBuilder => {
                     criteriaBuilder.setStrategy(RequirementsStrategy.OR)
-                    criteriaBuilder.add("diamond_helmet", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("diamond_helmet")))
-                    criteriaBuilder.add("diamond_chestplate", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("diamond_chestplate")))
-                    criteriaBuilder.add("diamond_leggings", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("diamond_leggings")))
-                    criteriaBuilder.add("diamond_boots", TRIGGER.inventoryChange(triggerBuilder =>
-                        triggerBuilder.setItems("diamond_boots")))
+                    criteriaBuilder.add("diamond_helmet", TRIGGER.hasItems("diamond_helmet"))
+                    criteriaBuilder.add("diamond_chestplate", TRIGGER.hasItems("diamond_chestplate"))
+                    criteriaBuilder.add("diamond_leggings", TRIGGER.hasItems("diamond_leggings"))
+                    criteriaBuilder.add("diamond_boots", TRIGGER.hasItems("diamond_boots"))
                 })
         });
 
@@ -188,9 +182,11 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.enter_the_nether.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.enter_the_nether.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("entered_nether", TRIGGER.changedDimension(triggerBuilder =>
-                        triggerBuilder.setTo("the_nether"))))
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("entered_nether", TRIGGER.changedDimension(triggerBuilder => {
+                        triggerBuilder.setTo("the_nether")
+                    }))
+                })
         });
 
     const cure_zombie_villager = enter_the_nether
@@ -202,8 +198,9 @@ ServerEvents.advancement(event => {
                     displayBuilder.setDescription(Text.translate("advancements.story.cure_zombie_villager.description"))
                     displayBuilder.setFrameType(FrameType.GOAL)
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("cured_zombie", TRIGGER.curedZombieVillager(triggerBuilder => {})))
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("cured_zombie", TRIGGER.curedZombieVillager(triggerBuilder => {}))
+                })
         });
 
     const follow_ender_eye = enter_the_nether
@@ -214,13 +211,13 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.follow_ender_eye.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.follow_ender_eye.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("in_stronghold", TRIGGER.location(triggerBuilder =>
-                        triggerBuilder.setLocation(locationPredicateBuilder =>
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("in_stronghold", TRIGGER.location(triggerBuilder => {
+                        triggerBuilder.setLocation(locationPredicateBuilder => {
                             locationPredicateBuilder.setStructure("stronghold")
-                        )
-                    ))
-                )
+                        })
+                    }))
+                })
         });
 
     follow_ender_eye
@@ -231,9 +228,11 @@ ServerEvents.advancement(event => {
                     displayBuilder.setTitle(Text.translate("advancements.story.enter_the_end.title"))
                     displayBuilder.setDescription(Text.translate("advancements.story.enter_the_end.description"))
                 })
-                .criteria(criteriaBuilder =>
-                    criteriaBuilder.add("entered_end", TRIGGER.changedDimension(triggerBuilder =>
-                        triggerBuilder.setTo("the_end"))))
+                .criteria(criteriaBuilder => {
+                    criteriaBuilder.add("entered_end", TRIGGER.changedDimension(triggerBuilder => {
+                        triggerBuilder.setTo("the_end")
+                    }))
+                })
         });
 })
 ```
