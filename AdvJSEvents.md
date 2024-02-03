@@ -14,13 +14,13 @@ Server event
 >> Create a new advancement root
 >> - rootPath: the root path you wanna save to
 >
->> ```remove(filter): void```  
+>> ```remove(filter: ```[AdvancementFilter](#AdvancementFilter)```): void```  
 >> It will automatically remove all of its children.
->> - filter: [AdvancementFilter](#AdvancementFilter)
+>> - filter: filter the advancement you wanna remove
 >
->> ```get(path): AdvGetter```  
+>> ```get(path: ResourceLocation): AdvGetter```  
 >> Get an exist advancement to modify.
->> - path: ResourceLocation
+>> - path: the advancement's id
 
 ## lock(handler: AdvLockEventJS)
 Server event
@@ -29,12 +29,12 @@ Server event
 >> ```result(toLock: ItemPredicate | Ingredient, lockBy: ResourceLocarion): void```  
 >> Lock recipe by advancement. It will only deny player take the result from GUI.  
 >> - toLock: the item denied
->> - lockBy: the advancement id
+>> - lockBy: the advancement's id
 >
 >> ```interact(toLock: Block, lockBy: ResourceLocation): void```  
 >> Deny player interact with specific block by advancement
 >> - toLock: the block denied
->> - lockBy: the advancement id
+>> - lockBy: the advancement's id
 
 ## trigger(handler: TriggerRegistryEventJS)
 Startup event
@@ -52,7 +52,7 @@ Client event
 >> - callback: the advancement callback
 >
 >> ```hasDone(id: ResourceLocation): boolean```
->> - id: the advancement id
+>> - id: the advancement's id
 >
 >> ```isBlockCloaked(block: Block): boolean```
 >> - block: the cloaked block
