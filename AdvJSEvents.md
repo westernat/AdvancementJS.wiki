@@ -11,7 +11,7 @@ Server event
 
 ### Methods
 - create(rootPath: ResourceLocation): AdvBuilder
-- remove(filter: AdvancementFilter): void
+- remove(filter: [AdvancementFilter](#AdvancementFilter)): void
 - get(id: ResourceLocation): AdvGetter
 
 ## lock(handler: AdvLockEventJS)
@@ -34,5 +34,7 @@ Client event
 ### Methods
 - onFlush(callback: AdvancementCallback): void
 
-### AdvancementCallback
-(done: Set<ResourceLocation>, removed: Set<ResourceLocation>, isFirst: boolean) => {}
+# AdvancementCallback
+(done: Set\<ResourceLocation\>, removed: Set\<ResourceLocation\>, isFirst: boolean) => {}
+
+# AdvancementFilter
