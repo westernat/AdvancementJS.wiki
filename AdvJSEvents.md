@@ -14,7 +14,7 @@ Server event
 >> Create a new advancement root
 >> - rootPath: the root path you wanna save to
 >
->> ```remove(filter: ```[AdvancementFilter](AdvancementFilter.md)```): void```  
+>> ```remove(filter: ```[AdvancementFilter](https://github.com/westernat/AdvancementJS/wiki/AdvancementFilter)```): void```  
 >> It will automatically remove all of its children.
 >> - filter: filter the advancement you wanna remove
 >
@@ -47,7 +47,7 @@ Startup event
 Client event
 
 > ### Methods
->> ```onFlush(callback: ```[AdvancementCallback](AdvancementCallback.md)```): void```  
+>> ```onFlush(callback: ```[AdvancementCallback](https://github.com/westernat/AdvancementJS/wiki/AdvancementCallback)```): void```  
 >> Triggered when the client instance get's synched an advancement package.
 >> - callback: the advancement callback
 >
